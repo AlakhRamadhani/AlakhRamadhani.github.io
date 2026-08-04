@@ -143,6 +143,9 @@ h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; }
 .hamburger.active span:nth-child(3) { 
   transform: rotate(-45deg) translate(5px, -5px); 
 }
+.navbar.scrolled .hamburger.active span {
+  background: var(--primary);
+}
 
 /* HERO */
 .hero {
@@ -689,7 +692,8 @@ footer ul a:hover { color: var(--accent); }
     transition: .4s;
     z-index: 999;
   }
-.nav-links a{
+.nav-links a,
+.navbar.scrolled .nav-links a{
     color: #1a1a2e;
     font-size: 18px;
 }

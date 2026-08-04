@@ -114,9 +114,10 @@ h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; }
 .nav-links a:hover::after { width: 100%; }
 .navbar.scrolled .nav-links a { color: var(--primary); }
 .hamburger {
-  display: none; 
+  display: flex; 
   flex-direction: column; 
-  gap: 5px; 
+  gap: 5px;
+  position: relative;
   cursor: pointer;
   padding: 4px; 
   z-index: 1001;
@@ -127,6 +128,11 @@ h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; }
   background: var(--white);
   transition: all 0.3s ease; 
   border-radius: 2px;
+}
+.hamburger.active{
+    position: fixed;
+    top: 25px;
+    right: 20px;
 }
 .hamburger.active span:nth-child(1) { 
   transform: rotate(45deg) translate(5px, 5px); 
@@ -673,14 +679,20 @@ footer ul a:hover { color: var(--accent); }
     right: -100%; 
     width: 280px; 
     height: 100vh;
-    background: var(--white); 
+    background: #fff;
+    display: flex;
     flex-direction: column;
     justify-content: center; 
-    gap: 28px; 
+    gap: 30px; 
     padding: 40px;
     box-shadow: -10px 0 40px rgba(0,0,0,0.1);
-    transition: right 0.4s ease;
+    transition: .4s;
+    z-index: 999;
   }
+.nav-links a{
+    color: #1a1a2e;
+    font-size: 18px;
+}
   .nav-links.active { right: 0; }
   .hamburger { display: flex; }
   section { padding: 60px 20px; }
